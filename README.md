@@ -7,7 +7,7 @@ A soothing dark color scheme for tmux. This community port of [Mellow](https://g
 Use tmux 3.2 or newer, Bash 4.2 or newer, and a Nerd Font v3 for the status icons. With [TPM](https://github.com/tmux-plugins/tpm), add this line to your tmux configuration before TPM starts, reload the configuration, then press your prefix followed by uppercase `I`.
 
 ```tmux
-set -g @plugin 'iamGauravGhosh/tokyo-night-tmux'
+set -g @plugin 'iamGauravGhosh/mellow-tmux'
 ```
 
 ## Configuration

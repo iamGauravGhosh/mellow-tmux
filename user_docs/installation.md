@@ -71,7 +71,7 @@ apt-get install bash bc coreutils gawk git jq playerctl
 1. Add the following line to your `~/.tmux.conf`:
 
 ```bash
-set -g @plugin "iamGauravGhosh/tokyo-night-tmux"
+set -g @plugin "iamGauravGhosh/mellow-tmux"
 ```
 
 2. Press `prefix` + <kbd>I</kbd> inside tmux to fetch and install the plugin.
@@ -81,7 +81,7 @@ set -g @plugin "iamGauravGhosh/tokyo-night-tmux"
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/iamGauravGhosh/tokyo-night-tmux ~/.config/tmux/plugins/mellow-tmux
+git clone https://github.com/iamGauravGhosh/mellow-tmux ~/.config/tmux/plugins/mellow-tmux
 ```
 
 2. Add the following line to your `~/.tmux.conf`:
