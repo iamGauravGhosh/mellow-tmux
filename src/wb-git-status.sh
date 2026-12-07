@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-ENABLED=$(tmux show-option -gv @tokyo-night-tmux_show_wbg)
+ENABLED=$(tmux show-option -gv @mellow-tmux_show_wbg)
 [[ ${ENABLED} -ne 1 ]] && exit 0
 
 CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -42,7 +42,7 @@ elif [[ $PROVIDER == "gitlab.com" ]]; then
   if ! command -v glab &>/dev/null; then
     exit 1
   fi
-  PROVIDER_ICON="$RESET#[fg=#fc6d26] "
+  PROVIDER_ICON="$RESET#[fg=${THEME[yellow]}] "
   PR_COUNT=$(glab mr list | grep -cE "^\!")
   REVIEW_COUNT=$(glab mr list --reviewer=@me | grep -cE "^\!")
   ISSUE_COUNT=$(glab issue list | grep -cE "^\#")

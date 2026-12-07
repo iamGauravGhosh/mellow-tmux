@@ -2,7 +2,7 @@
 
 # Build a status string from a comma-separated widget list option
 # Usage: build_widget_string <option_suffix>
-#   e.g. build_widget_string "show_right_widgets" reads @tokyo-night-tmux_show_right_widgets
+#   e.g. build_widget_string "show_right_widgets" reads @mellow-tmux_show_right_widgets
 #
 # Known widget names are mapped to their predefined #() substitution strings.
 # Entries starting with #( or #{ are passed through verbatim (arbitrary commands/format vars).
@@ -10,7 +10,7 @@
 # Unknown widget names are silently skipped.
 # Empty items in the list are silently skipped.
 function build_widget_string() {
-  local option_name="@tokyo-night-tmux_$1"
+  local option_name="@mellow-tmux_$1"
   local list
   list=$(echo "$TMUX_VARS" | grep "${option_name}" | sed 's/^[^ ]* //')
   [[ -z $list ]] && return

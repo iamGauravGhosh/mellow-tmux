@@ -2,19 +2,19 @@
 
 ## Purpose
 
-Give the user control over the layout and order of the right-hand tmux status bar via the `@tokyo-night-tmux_show_right_widgets` option, including mixing named widgets with passthrough tmux format entries.
+Give the user control over the layout and order of the right-hand tmux status bar via the `@mellow-tmux_show_right_widgets` option, including mixing named widgets with passthrough tmux format entries.
 
 ## Requirements
 
 ### Requirement: Right status bar follows user widget order
-The theme SHALL build the right status bar from the comma-separated list in `@tokyo-night-tmux_show_right_widgets` when that option is set. When the option is unset, the theme SHALL fall back to the default order: `battery`, `path`, `music`, `netspeed`, `git`, `wbg`, `datetime`.
+The theme SHALL build the right status bar from the comma-separated list in `@mellow-tmux_show_right_widgets` when that option is set. When the option is unset, the theme SHALL fall back to the default order: `battery`, `path`, `music`, `netspeed`, `git`, `wbg`, `datetime`.
 
 #### Scenario: Option is set to a reordered subset
-- **WHEN** `@tokyo-night-tmux_show_right_widgets` is set to `path, git, datetime`
+- **WHEN** `@mellow-tmux_show_right_widgets` is set to `path, git, datetime`
 - **THEN** the right status bar renders only the path, git, and datetime widgets, in that order
 
 #### Scenario: Option is unset
-- **WHEN** `@tokyo-night-tmux_show_right_widgets` is not set
+- **WHEN** `@mellow-tmux_show_right_widgets` is not set
 - **THEN** the right status bar renders the default order `battery`, `path`, `music`, `netspeed`, `git`, `wbg`, `datetime`
 
 ### Requirement: Recognized widget names map to status-bar widgets
@@ -43,8 +43,8 @@ The theme SHALL pass through, verbatim, list entries beginning with `#(`, `#{`, 
 - **THEN** the styled dot, the git widget, and the literal `#(curl ...)` substitution appear in the bar in that order
 
 ### Requirement: Widget ordering is documented
-The `user_docs/` SHALL include a section documenting `@tokyo-night-tmux_show_right_widgets` — recognized names, passthrough behavior, skip behavior, and the default order — and the `README.md` Features table SHALL list the capability.
+The `user_docs/` SHALL include a section documenting `@mellow-tmux_show_right_widgets` — recognized names, passthrough behavior, skip behavior, and the default order — and the `README.md` Features table SHALL list the capability.
 
 #### Scenario: User configures ordering from the docs alone
 - **WHEN** a user reads `user_docs/widgets.md` and the README Features table
-- **THEN** they can configure `@tokyo-night-tmux_show_right_widgets` without reading the theme source
+- **THEN** they can configure `@mellow-tmux_show_right_widgets` without reading the theme source

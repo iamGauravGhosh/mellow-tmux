@@ -15,9 +15,9 @@ Widgets appear in the tmux status bar. All widgets are **disabled by default** u
 Displays current date and time in the status bar.
 
 ```bash
-set -g @tokyo-night-tmux_show_datetime 1   # 1 = enabled (default) | 0 = disabled
-set -g @tokyo-night-tmux_date_format YMD   # see options below
-set -g @tokyo-night-tmux_time_format 24H   # see options below
+set -g @mellow-tmux_show_datetime 1   # 1 = enabled (default) | 0 = disabled
+set -g @mellow-tmux_date_format YMD   # see options below
+set -g @mellow-tmux_time_format 24H   # see options below
 ```
 
 ### Date format options
@@ -44,7 +44,7 @@ set -g @tokyo-night-tmux_time_format 24H   # see options below
 Shows the currently playing track from your media player.
 
 ```bash
-set -g @tokyo-night-tmux_show_music 1
+set -g @mellow-tmux_show_music 1
 ```
 
 **Requirements:**
@@ -57,20 +57,19 @@ Supports any MPRIS-compatible player on Linux (Spotify, VLC, Firefox, etc.) and 
 
 ## Netspeed
 
-![Netspeed widget](../snaps/netspeed.png)
 
 Displays real-time upload and download speeds for a network interface.
 
 ```bash
-set -g @tokyo-night-tmux_show_netspeed 1
-set -g @tokyo-night-tmux_netspeed_iface "wlan0"  # auto-detected via default route if omitted
-set -g @tokyo-night-tmux_netspeed_showip 1       # show IPv4 address (default: 0)
-set -g @tokyo-night-tmux_netspeed_refresh 1      # update interval in seconds (default: 1)
+set -g @mellow-tmux_show_netspeed 1
+set -g @mellow-tmux_netspeed_iface "wlan0"  # auto-detected via default route if omitted
+set -g @mellow-tmux_netspeed_showip 1       # show IPv4 address (default: 0)
+set -g @mellow-tmux_netspeed_refresh 1      # update interval in seconds (default: 1)
 ```
 
 **Requirements:** [bc](https://www.gnu.org/software/bc/)
 
-The interface is auto-detected from the default route if `@tokyo-night-tmux_netspeed_iface` is not set.
+The interface is auto-detected from the default route if `@mellow-tmux_netspeed_iface` is not set.
 
 ---
 
@@ -79,8 +78,8 @@ The interface is auto-detected from the default route if `@tokyo-night-tmux_nets
 Shows the current pane's working directory in the status bar.
 
 ```bash
-set -g @tokyo-night-tmux_show_path 1
-set -g @tokyo-night-tmux_path_format relative   # 'relative' or 'full'
+set -g @mellow-tmux_show_path 1
+set -g @mellow-tmux_path_format relative   # 'relative' or 'full'
 ```
 
 | Value | Description | Example |
@@ -95,9 +94,9 @@ set -g @tokyo-night-tmux_path_format relative   # 'relative' or 'full'
 Displays battery level with a contextual icon that changes based on charge state (discharging, charging, full, plugged in).
 
 ```bash
-set -g @tokyo-night-tmux_show_battery_widget 1
-set -g @tokyo-night-tmux_battery_name "BAT1"      # default: 'BAT1' (Linux), 'InternalBattery-0' (macOS)
-set -g @tokyo-night-tmux_battery_low_threshold 21  # show warning below this % (default: 21)
+set -g @mellow-tmux_show_battery_widget 1
+set -g @mellow-tmux_battery_name "BAT1"      # default: 'BAT1' (Linux), 'InternalBattery-0' (macOS)
+set -g @mellow-tmux_battery_low_threshold 21  # show warning below this % (default: 21)
 ```
 
 **Supported platforms:** Linux, macOS, Windows (Cygwin/WSL).
@@ -111,7 +110,7 @@ set -g @tokyo-night-tmux_battery_low_threshold 21  # show warning below this % (
 Shows git information for the repository in the current pane, including branch name, file changes, and remote sync state.
 
 ```bash
-set -g @tokyo-night-tmux_show_git 1
+set -g @mellow-tmux_show_git 1
 ```
 
 **Requirements:** [bc](https://www.gnu.org/software/bc/)
@@ -137,7 +136,7 @@ set -g @tokyo-night-tmux_show_git 1
 Shows GitHub or GitLab repository statistics directly from the remote server: open PRs, pending reviews, and assigned issues.
 
 ```bash
-set -g @tokyo-night-tmux_show_wbg 1
+set -g @mellow-tmux_show_wbg 1
 ```
 
 **Requirements:**
@@ -164,7 +163,7 @@ Works with both SSH (`git@github.com:user/repo.git`) and HTTPS (`https://github.
 Displays the machine hostname in the left side of the status bar (next to the session name).
 
 ```bash
-set -g @tokyo-night-tmux_show_hostname 1
+set -g @mellow-tmux_show_hostname 1
 ```
 
 Hostname is detected via `hostnamectl` (Linux), `scutil` (macOS), or the `hostname` command as a fallback.
@@ -173,10 +172,10 @@ Hostname is detected via `hostnamectl` (Linux), `scutil` (macOS), or the `hostna
 
 ## Right widget ordering
 
-By default, the right status bar renders widgets in a fixed order: `battery`, `path`, `music`, `netspeed`, `git`, `wbg`, `datetime`. Override the order — and choose which widgets appear — with `@tokyo-night-tmux_show_right_widgets`:
+By default, the right status bar renders widgets in a fixed order: `battery`, `path`, `music`, `netspeed`, `git`, `wbg`, `datetime`. Override the order — and choose which widgets appear — with `@mellow-tmux_show_right_widgets`:
 
 ```bash
-set -g @tokyo-night-tmux_show_right_widgets "path, git, datetime"
+set -g @mellow-tmux_show_right_widgets "path, git, datetime"
 ```
 
 The value is a comma-separated list. Each entry is trimmed of surrounding whitespace; empty entries (from leading, trailing, or doubled commas) are silently skipped.
@@ -201,7 +200,7 @@ Unknown names are silently skipped — a typo does not break the bar, it just om
 Entries starting with `#(`, `#{`, or `#[` are passed through verbatim, so you can mix arbitrary shell commands, tmux format variables, and style attributes with the named widgets:
 
 ```bash
-set -g @tokyo-night-tmux_show_right_widgets "#[fg=red]●, git, #(curl -s http://status), datetime"
+set -g @mellow-tmux_show_right_widgets "#[fg=red]●, git, #(curl -s http://status), datetime"
 ```
 
 When the option is unset, the default fixed order above is used. Only the right bar is affected; the session name and hostname on the left bar are unchanged.

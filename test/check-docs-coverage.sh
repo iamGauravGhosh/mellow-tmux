@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-# Doc-coverage check: every @tokyo-night-tmux_* option surfaced in
-# tokyo-night.tmux, src/, or lib/ must appear in at least one user_docs/*.md.
+# Doc-coverage check: every @mellow-tmux_* option surfaced in
+# mellow.tmux, src/, or lib/ must appear in at least one user_docs/*.md.
 # Runnable without tmux. Exits non-zero on any undocumented option.
 
 set -euo pipefail
@@ -9,10 +9,10 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-mapfile -t opts < <(grep -rhoE '@tokyo-night-tmux_[a-z_]+' tokyo-night.tmux src lib | sort -u)
+mapfile -t opts < <(grep -rhoE '@mellow-tmux_[a-z_]+' mellow.tmux src lib | sort -u)
 
 if [ "${#opts[@]}" -eq 0 ]; then
-  echo "FAIL: no @tokyo-night-tmux_* options found in tokyo-night.tmux, src/, lib/" >&2
+  echo "FAIL: no @mellow-tmux_* options found in mellow.tmux, src/, lib/" >&2
   exit 1
 fi
 

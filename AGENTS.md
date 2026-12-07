@@ -31,9 +31,9 @@ openspec validate --changes <change-name>
 
 ## Project context
 
-- **tokyo-night-tmux** — a tmux theme (Bash 4.2+, tmux 3+). Config surface is `@tokyo-night-tmux_*` tmux user options.
-- **Wiring**: `tokyo-night.tmux` (entrypoint) + `src/*.sh` (one widget each) + `lib/*.sh` (shared helpers).
+- **mellow-tmux** — a tmux theme (Bash 4.2+, tmux 3+). Config surface is `@mellow-tmux_*` tmux user options.
+- **Wiring**: `mellow.tmux` (entrypoint) + `src/*.sh` (one widget each) + `lib/*.sh` (shared helpers).
 - **Docs**: `user_docs/*.md` (installation, themes, widgets, customization), surfaced by `README.md`.
-- **Hard rule** (enforced by CI via `test/check-docs-coverage.sh`): every `@tokyo-night-tmux_*` option read by `tokyo-night.tmux`/`src/`/`lib/` MUST appear in `user_docs/*.md`. Adding/changing an option requires a matching `user_docs/` entry in the same change.
+- **Hard rule** (enforced by CI via `test/check-docs-coverage.sh`): every `@mellow-tmux_*` option read by `mellow.tmux`/`src/`/`lib/` MUST appear in `user_docs/*.md`. Adding/changing an option requires a matching `user_docs/` entry in the same change.
 - **OpenSpec** changes live under `openspec/changes/<name>/` (see `openspec/config.yaml` for project context + per-artifact rules).
 - Do not commit unless explicitly asked. Do not push or open PRs unless explicitly asked.

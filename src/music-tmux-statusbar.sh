@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-ENABLED=$(tmux show-option -gv @tokyo-night-tmux_show_music)
+ENABLED=$(tmux show-option -gv @mellow-tmux_show_music)
 [[ ${ENABLED} -ne 1 ]] && exit 0
 
 # Imports
@@ -8,7 +8,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/.."
 . "${ROOT_DIR}/lib/coreutils-compat.sh"
 
 CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source $CURRENT_DIR/themes.sh
+source "$CURRENT_DIR/themes.sh"
 
 ACCENT_COLOR="${THEME[blue]}"
 SECONDARY_COLOR="${THEME[background]}"
@@ -124,7 +124,7 @@ if [ "${#OUTPUT}" -ge $MAX_TITLE_WIDTH ]; then
 fi
 
 if [ -z "$OUTPUT" ]; then
-  echo "$OUTPUT #[fg=green,bg=default]"
+  echo "$OUTPUT #[fg=${THEME[green]},bg=${THEME[background]}]"
 else
   OUT="$OUTPUT $TIME "
   ONLY_OUT="$OUTPUT "
